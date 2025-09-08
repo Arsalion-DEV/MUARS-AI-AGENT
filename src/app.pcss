@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* MUARS Color Scheme */
+    --muars-primary: #1e40af;
+    --muars-secondary: #3b82f6;
+    --muars-dark: #0f172a;
+    --muars-darker: #020617;
+    --muars-accent: #60a5fa;
+    --muars-accent-light: #93c5fd;
+    --muars-surface: #1e293b;
+    --muars-surface-light: #334155;
+    --muars-text: #ffffff;
+    --muars-text-muted: #94a3b8;
+    --muars-border: rgba(59, 130, 246, 0.2);
+    
+    /* Legacy variables for existing components */
+    --primary: var(--muars-primary);
+    --background: var(--muars-dark);
+    --secondary: var(--muars-surface);
+    --tertiary: var(--muars-accent);
+
+    --foreground: var(--muars-text);
+    --foreground-invert: var(--muars-dark);
+    --foreground-light: var(--muars-text-muted);
+    --foreground-secondary: var(--muars-text-muted);
+
+    --btn: var(--muars-primary);
+    --btn-active: var(--muars-secondary);
+
+    --border: var(--muars-border);
+    --seperator: var(--muars-border);
+
+    --window-outline: var(--muars-border);
+    
+    --browser-window-dots: var(--muars-surface);
+    --browser-window-search: var(--muars-surface);
+    --browser-window-ribbon: var(--muars-surface);
+    --browser-window-foreground: var(--muars-text);
+    --browser-window-background: var(--muars-darker);
+    
+    --terminal-window-dots: var(--muars-surface);
+    --terminal-window-ribbon: var(--muars-surface);
+    --terminal-window-background: var(--muars-darker);
+    --terminal-window-foreground: var(--muars-text);
+
+    --slider-empty: var(--muars-surface);
+    --slider-filled: var(--muars-primary);
+    --slider-thumb: var(--muars-accent);
+
+    --monologue-background: var(--muars-surface);
+    --monologue-outline: var(--muars-border);
+  }
+  
+  .dark {
+    /* Force dark theme for MUARS */
+    --primary: var(--muars-primary);
+    --background: var(--muars-dark);
+    --secondary: var(--muars-surface);
+    --tertiary: var(--muars-accent);
+
+    --foreground: var(--muars-text);
+    --foreground-invert: var(--muars-dark);
+    --foreground-light: var(--muars-text-muted);
+    --foreground-secondary: var(--muars-text-muted);
+
+    --btn: var(--muars-primary);
+    --btn-active: var(--muars-secondary);
+
+    --border: var(--muars-border);
+    --seperator: var(--muars-border);
+
+    --window-outline: var(--muars-border);
+    
+    --browser-window-dots: var(--muars-surface);
+    --browser-window-search: var(--muars-surface);
+    --browser-window-ribbon: var(--muars-surface);
+    --browser-window-foreground: var(--muars-text);
+    --browser-window-background: var(--muars-darker);
+
+    --terminal-window-dots: var(--muars-surface);
+    --terminal-window-ribbon: var(--muars-surface);
+    --terminal-window-background: var(--muars-darker);
+    --terminal-window-foreground: var(--muars-text);
+
+    --slider-empty: var(--muars-surface);
+    --slider-filled: var(--muars-primary);
+    --slider-thumb: var(--muars-accent);
+
+    --monologue-background: var(--muars-surface);
+    --monologue-outline: var(--muars-border);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-muars-dark text-muars-text;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  /* MUARS Custom Scrollbar */
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: var(--muars-surface);
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: var(--muars-primary);
+    border-radius: 3px;
+  }
+  
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--muars-accent);
+  }
+
+  /* Firefox */
+  @-moz-document url-prefix() {
+    :global(*) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--muars-primary) var(--muars-surface);
+    }
+  }
+}
+
+@layer components {
+  .muars-gradient {
+    background: linear-gradient(135deg, var(--muars-primary) 0%, var(--muars-secondary) 50%, var(--muars-accent) 100%);
+  }
+  
+  .muars-border {
+    border-color: var(--muars-border);
+  }
+  
+  .muars-glass {
+    background: rgba(30, 64, 175, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--muars-border);
+  }
+  
+  .muars-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muars-secondary) var(--muars-surface);
+  }
+  
+  .muars-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .muars-scrollbar::-webkit-scrollbar-track {
+    background: var(--muars-surface);
+  }
+  
+  .muars-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--muars-secondary);
+    border-radius: 3px;
+  }
+  
+  .muars-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--muars-accent);
+  }
+
+  /* MUARS Button Styles */
+  .muars-btn-primary {
+    @apply bg-muars-primary hover:bg-muars-secondary text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+  }
+  
+  .muars-btn-secondary {
+    @apply bg-muars-surface hover:bg-muars-surface-light text-muars-accent border border-muars-border font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+  }
+  
+  .muars-btn-ghost {
+    @apply bg-transparent hover:bg-muars-primary/10 text-muars-accent font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+  }
+
+  /* MUARS Card Styles */
+  .muars-card {
+    @apply muars-glass rounded-lg p-4 hover:bg-muars-primary/5 transition-all duration-200;
+  }
+  
+  .muars-card-header {
+    @apply border-b border-muars-border pb-3 mb-3;
+  }
+  
+  /* MUARS Animation Classes */
+  .muars-fade-in {
+    animation: muars-fadeIn 0.3s ease-in-out;
+  }
+  
+  .muars-slide-up {
+    animation: muars-slideUp 0.3s ease-out;
+  }
+}
+
+@keyframes muars-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes muars-slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
